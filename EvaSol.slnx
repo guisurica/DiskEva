@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="Eva.Cli/Eva.Cli.csproj" />
+  <Project Path="Eva/Eva.csproj" />
+</Solution>
