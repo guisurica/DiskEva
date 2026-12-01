@@ -1,30 +1,49 @@
-using System.Security.Principal;
-using Eva.App.Components;
-using Terminal.Gui.App;
-using Terminal.Gui.ViewBase;
-using Terminal.Gui.Views;
+using Spectre.Console;
+using Spectre.Console.Rendering;
 
-using IApplication app = Application.Create();
-app.Init();
-
-using Window window = new()
+var appName = new FigletText("Eva")
 {
-    Title = "Eva",
-    BorderStyle = Terminal.Gui.Drawing.LineStyle.Rounded,
+    Color = Color.Blue3,
+    Justification = Justify.Center
 };
-
-TreeViewComponent treeComp = TreeViewComponent.BuildTree(".");
-
-string sizeLabel = $"Size in bytes: {treeComp.FolderSize.ToString()}";
-
-Label sizeLabelComponent = new()
+  
+var version = new Text("Version 1.0.0", new Style(Color.Grey))
 {
-    Text = sizeLabel,
-    X = Pos.Bottom(treeComp.Tree),
-    Y = Pos.Bottom(treeComp.Tree)
+    Justification = Justify.Center
 };
+  
+AnsiConsole.Write(appName);
+AnsiConsole.Write(version);
+Thread.Sleep(2000);
 
-window.Add(treeComp.Tree);
-window.Add(sizeLabelComponent);
+AnsiConsole.Clear();
 
-app.Run(window);
+Tree tree = new Tree("[blue]Eva - workspace[/]")
+    .Guide(TreeGuide.BoldLine)
+    .Style(Style.Parse("dim"));
+
+Tree CreateNode(string path)
+{
+    Tree node = new Tree($"[green]{path}[/]")
+        .Guide(TreeGuide.BoldLine)
+        .Style(Style.Parse("dim"));
+
+    node.Expanded = false;
+
+    foreach (string f in Directory.GetFiles(path))
+    {
+        node.AddNode($"[yellow]{f}[/]");
+    }
+
+    foreach (string d in Directory.GetDirectories(path))
+    {
+        node.AddNode(CreateNode(d));
+    }
+
+    return node;
+}
+
+tree.AddNode(CreateNode("."));
+
+AnsiConsole.Write(tree);
+
