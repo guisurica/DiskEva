@@ -1,5 +1,10 @@
+using Eva.Backend.Contracts;
+using Eva.Backend.DTOs;
+using Eva.Backend.Implementations;
 using Spectre.Console;
 using Spectre.Console.Rendering;
+
+IFolderApi api = new FolderApi();
 
 var appName = new FigletText("Eva")
 {
@@ -27,8 +32,6 @@ Tree CreateNode(string path)
     Tree node = new Tree($"[green]{path}[/]")
         .Guide(TreeGuide.BoldLine)
         .Style(Style.Parse("dim"));
-
-    node.Expanded = false;
 
     foreach (string f in Directory.GetFiles(path))
     {
