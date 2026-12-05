@@ -32,7 +32,7 @@ viewCommand.SetAction(parse =>
     string path = parse.GetValue(pathArgument)!;
     try
     {
-        FileInfo evaFile = new FileInfo("C:\\Programas\\Projetos\\DiskEva\\Eva\\bin\\Debug\\net10.0\\Eva.exe");
+        FileInfo evaFile = new FileInfo("C:\\Projetos\\DiskEva\\Eva\\bin\\Debug\\net10.0\\Eva.exe");
         if (!evaFile.Exists)
         {
             Console.WriteLine("Eva not found");
@@ -44,6 +44,7 @@ viewCommand.SetAction(parse =>
             FileName = evaFile.FullName,
             CreateNoWindow = false,
             UseShellExecute = true,
+            Arguments = path
         };
 
         Process.Start(evaProcess);
