@@ -1,9 +1,11 @@
 using Eva.Backend.Contracts;
+using Eva.Backend.DTOs;
 using Eva.Backend.Implementations;
 using Eva.Core.App.Renders;
 using Spectre.Console;
 
 IFolderApi api = new FolderApi();
+int cursor = 0;
 
 var appName = new FigletText("Eva")
 {
@@ -26,4 +28,40 @@ SpectreConsoleTreeRender treeRender = new SpectreConsoleTreeRender();
 
 Tree tree = treeRender.Render(api.GetSystemTree(args[0]));
 
+TreeInfoDTO info = api.GetSystemTreeInfo(args[0]);
+
+Console.WriteLine(info.Folders);
+Console.WriteLine(info.Files);
+
 AnsiConsole.Write(tree);
+
+ConsoleKeyInfo keyInfo;
+do
+{
+    keyInfo = Console.ReadKey();
+    
+    switch(keyInfo.Key)
+    {
+        case ConsoleKey.DownArrow:
+            if (cursor < info.Depth)
+            {
+                cursor++;
+            } else if (cursor >= info.Depth)
+            {
+                cursor = info.Depth;
+            }
+
+            break;
+        case ConsoleKey.UpArrow:
+            
+            if (cursor > 0)
+            {
+                cursor--;
+            }
+
+            break;
+    }
+
+    Console.WriteLine(cursor);
+
+} while(keyInfo.Key != ConsoleKey.X);
