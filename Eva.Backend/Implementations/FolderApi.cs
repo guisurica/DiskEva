@@ -21,4 +21,31 @@ public class FolderApi : IFolderApi
 
         return EntrySystemTreeMapper.Map(rawTree);
     }
+
+    public TreeInfoDTO GetSystemTreeInfo(string path)
+    {
+        EntrySystemTree rawTree = _entrySystemTree.GetTree(path);
+
+        TreeInfoDTO info = new();
+
+        GetInfo(rawTree.Nodes, info);
+
+        return info;
+    }
+
+    private void GetInfo(ICollection<EntrySystemTreeNode> raw, TreeInfoDTO info)
+    {
+        foreach(EntrySystemTreeNode node in raw)
+        {
+            info.Depth += 1;
+            if (node.IsDir)
+            {
+                info.Folders += 1;
+                GetInfo(node.Nodes, info);
+            } else
+            {
+                info.Files += 1;
+            }
+        }
+    }
 }

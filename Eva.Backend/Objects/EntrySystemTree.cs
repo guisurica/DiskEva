@@ -4,7 +4,7 @@ internal class EntrySystemTree
 {
     internal string Name { get; private set; }
     internal ICollection<EntrySystemTreeNode> Nodes { get; private set; }
-
+    
     public EntrySystemTree GetTree(string path)
     {
         ArgumentNullException.ThrowIfNull(path);
