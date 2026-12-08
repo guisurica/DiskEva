@@ -23,6 +23,9 @@ internal static class EntrySystemTreeMapper
             Name = origin.Name,
             Fullname = origin.Fullname,
             IsDir = origin.IsDir,
+            Index = origin.Index,
+            IsExpanded = origin.IsExpanded,
+            Parent = origin.Parent,
             Nodes = origin.Nodes
                 .Select(MapNode)
                 .ToList()

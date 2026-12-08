@@ -48,7 +48,7 @@ internal class SpectreConsoleTreeRender : ITreeRender<Tree>, IRawTree
 
     private static void PrintNode(EntrySystemTreeNodeDTO node, string indent)
     {
-        Console.WriteLine($"{indent}├── {node.Name}");
+        Console.WriteLine($"{indent}├── {node.Name} - {node.Index}");
 
         foreach (var child in node.Nodes)
         {

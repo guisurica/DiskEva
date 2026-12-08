@@ -11,4 +11,6 @@ public record EntrySystemTreeNodeDTO
     public ICollection<EntrySystemTreeNodeDTO> Nodes { get; init; } = 
         new List<EntrySystemTreeNodeDTO>();
     public string? Parent { get; init; }
+    public int Index { get; set; }
+    public bool IsSelected { get; set; }
 }
