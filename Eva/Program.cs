@@ -5,8 +5,8 @@ using Eva.Core.App.Renders;
 using Spectre.Console;
 
 IFolderApi api = new FolderApi();
-ICommandController? controller = new CommandController(args[0]);;
-string? command = string.Empty;
+ICommandController? controller = new CommandController();
+string? request = string.Empty;
 
 var appName = new FigletText("Eva")
 {
@@ -31,18 +31,18 @@ Tree tree = treeRender.Render(api.GetSystemTree(args[0]));
 
 AnsiConsole.Write(tree);
 
+// delete;arg1
+// create;arg1
+
 do
 {
     Console.WriteLine("Write your command bellow: ");
     Console.Write(">> ");
-    command = Console.ReadLine();
+    request = Console.ReadLine();
 
-    if (command == "create")
-    {
-        controller.CreateCommand();
-    } else if (command == "delete")
-    {
-        controller.DeleteCommand();
-    }
+    string command = controller.ParseRequest(request, RequestOrder.Command);
+    string argument = controller.ParseRequest(request, RequestOrder.Argument);
 
-} while(command != "exit");
+    controller.Management(command, argument);
+
+} while(request != "exit");

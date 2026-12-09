@@ -1,8 +1,9 @@
+using Eva.Backend.Implementations;
+
 namespace Eva.Backend.Contracts;
 
 public interface ICommandController
 {
-    void CreateCommand();
-
-    void DeleteCommand();
+    void Management(string path, string command);
+    string ParseRequest(string request, RequestOrder order);
 }

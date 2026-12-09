@@ -2,37 +2,29 @@ namespace Eva.Backend.Objects;
 
 internal class CommandInterpreter
 {
-    internal CommandInterpreter(string command, string path)
+
+    private string Argument { get; set; }
+
+    internal CommandInterpreter(string argument)
     {
-        CommandChoicer(command, path);
+        Argument = argument;
     }
 
-    private void CommandChoicer(string command, string path)
+    internal void Delete()
     {
-        switch(command)
-        {
-            case "delete":
-                Delete(path);
-                break;
-            case "create":
-                Create(path);
-                break;
-        }
-    }
+        Console.WriteLine("deleting");
 
-    internal void Delete(string path)
-    {
-        if (!Directory.Exists(path)) 
+        if (!Directory.Exists(Argument)) 
             throw new DirectoryNotFoundException();
 
-        Directory.Delete(path);
+        Directory.Delete(Argument);
     }
 
-    internal void Create(string path)
+    internal void Create()
     {
-        if (Directory.Exists(path)) 
+        if (Directory.Exists(Argument)) 
             throw new Exception();
 
-        Directory.CreateDirectory(path);
+        Directory.CreateDirectory(Argument);
     }
 }

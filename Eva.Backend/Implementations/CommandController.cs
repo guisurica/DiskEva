@@ -3,36 +3,46 @@ using Eva.Backend.Objects;
 
 namespace Eva.Backend.Implementations;
 
+public enum RequestOrder
+{
+    Command = 0,
+    Argument = 1
+}
+
 public class CommandController : ICommandController
 {
-    private readonly string Path;
+    public CommandController() {}
 
-    public CommandController(string path)
+    public string ParseRequest(string request, RequestOrder order)
     {
-        Path = path;
-    }
+        string[] requestSplited = request.Split(";");
 
-    private CommandInterpreter CreateInterpreterInstance(string command, string path)
-    {
-        CommandInterpreter _interpreter = null!;
-        
-        if (_interpreter == null)
+        switch(order)
         {
-            _interpreter = new CommandInterpreter(command, path);
+            case RequestOrder.Command:
+                return requestSplited[0];
+            case RequestOrder.Argument:
+                return requestSplited[1];
         }
 
-        return _interpreter;
+        return string.Empty;
     }
 
-    public void CreateCommand()
+    public void Management(string command, string argument)
     {
-        CommandInterpreter interpreter = CreateInterpreterInstance("create", Path);
-        interpreter.Create(Path);
-    }
+        ArgumentNullException.ThrowIfNull(command);
+        CommandInterpreter interpreter = new CommandInterpreter(argument);
 
-    public void DeleteCommand()
-    {
-        CommandInterpreter interpreter = CreateInterpreterInstance("delete", Path);
-        interpreter.Create(Path);
+        switch(command)
+        {
+            case "delete":
+                interpreter.Delete();
+
+                break;
+            case "create":
+                interpreter.Create();
+
+                break;
+        }
     }
 }
