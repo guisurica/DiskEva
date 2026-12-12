@@ -1,6 +1,5 @@
 using Eva.Backend.Context;
 using Eva.Backend.Contracts;
-using Eva.Backend.DTOs;
 using Eva.Backend.Implementations;
 using Eva.Core.App.Renders;
 using Spectre.Console;
