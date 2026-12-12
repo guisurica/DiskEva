@@ -1,5 +1,4 @@
 <Solution>
   <Project Path="Eva.Backend/Eva.Backend.csproj" />
-  <Project Path="Eva.Cli/Eva.Cli.csproj" />
-  <Project Path="Eva/Eva.csproj" />
+  <Project Path="Eva.UI/Eva.UI.csproj" />
 </Solution>
