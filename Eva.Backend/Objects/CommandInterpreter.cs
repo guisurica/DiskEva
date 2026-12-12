@@ -1,6 +1,6 @@
 namespace Eva.Backend.Objects;
 
-internal class CommandInterpreter
+internal sealed class CommandInterpreter
 {
 
     private string Argument { get; set; }

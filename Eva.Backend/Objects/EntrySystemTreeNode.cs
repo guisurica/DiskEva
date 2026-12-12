@@ -1,6 +1,6 @@
 namespace Eva.Backend.Objects;
 
-internal class EntrySystemTreeNode
+internal sealed class EntrySystemTreeNode
 {
     internal bool IsDir { get; private set; }
     internal bool IsExpanded { get; private set; }

@@ -6,4 +6,5 @@ public interface ICommandController
 {
     void Management(string path, string command);
     string ParseRequest(string request, RequestOrder order);
+    string CreateUndoRequest(string command, string argument);
 }

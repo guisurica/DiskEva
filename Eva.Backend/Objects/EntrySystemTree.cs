@@ -1,6 +1,6 @@
 namespace Eva.Backend.Objects;
 
-internal class EntrySystemTree
+internal sealed class EntrySystemTree
 {
     internal string Name { get; private set; } = null!;
     internal ICollection<EntrySystemTreeNode> Nodes { get; private set; } = null!;

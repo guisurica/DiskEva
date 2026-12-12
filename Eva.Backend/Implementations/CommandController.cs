@@ -1,4 +1,5 @@
 using Eva.Backend.Contracts;
+using Eva.Backend.Helpers;
 using Eva.Backend.Objects;
 
 namespace Eva.Backend.Implementations;
@@ -9,7 +10,7 @@ public enum RequestOrder
     Argument = 1
 }
 
-public class CommandController : ICommandController
+public sealed class CommandController : ICommandController
 {
     public CommandController() {}
 
@@ -35,14 +36,28 @@ public class CommandController : ICommandController
 
         switch(command)
         {
-            case "delete":
+            case Commands.Delete:
                 interpreter.Delete();
-
                 break;
-            case "create":
+            case Commands.Create:
                 interpreter.Create();
-
+                break;
+            case Commands.Undo:
                 break;
         }
+    }
+
+    public string CreateUndoRequest(string command, string argument)
+    {
+        string undoRequest = string.Empty;
+        if (command == Commands.Create)
+        {
+            undoRequest = $"delete;{argument}";
+        } else if (command == Commands.Delete)
+        {
+            undoRequest = $"create;{argument}";
+        } 
+
+        return undoRequest;
     }
 }

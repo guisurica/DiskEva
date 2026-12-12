@@ -5,7 +5,7 @@ using Eva.Backend.Objects;
 
 namespace Eva.Backend.Implementations;
 
-public class FolderApi : IFolderApi
+public sealed class FolderApi : IFolderApi
 {
 
     private readonly EntrySystemTree _entrySystemTree;

@@ -1,3 +1,4 @@
+using Eva.Backend.Context;
 using Eva.Backend.Contracts;
 using Eva.Backend.DTOs;
 using Eva.Backend.Implementations;
@@ -7,6 +8,8 @@ using Spectre.Console;
 IFolderApi api = new FolderApi();
 ICommandController? controller = new CommandController();
 string? request = string.Empty;
+
+EvaContext context = new EvaContext(args[0]);
 
 var appName = new FigletText("Eva")
 {
@@ -33,6 +36,7 @@ AnsiConsole.Write(tree);
 
 // delete;arg1
 // create;arg1
+// undo
 
 do
 {
@@ -40,9 +44,18 @@ do
     Console.Write(">> ");
     request = Console.ReadLine();
 
+    if (request == "undo")
+    {
+        request = context.UndoStack.Pop();
+    }
+
     string command = controller.ParseRequest(request, RequestOrder.Command);
     string argument = controller.ParseRequest(request, RequestOrder.Argument);
 
     controller.Management(command, argument);
+
+    string undo = controller.CreateUndoRequest(command, argument);
+
+    context.UndoStack.Push(undo);
 
 } while(request != "exit");
