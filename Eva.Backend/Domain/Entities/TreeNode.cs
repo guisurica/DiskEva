@@ -9,8 +9,14 @@ internal sealed class TreeNode
     internal List<TreeNode> Nodes { get; set; } = new List<TreeNode>();
     internal ItemType Type { get; set; }
 
-    internal static TreeNode Create(string path, ItemType type)
+    internal static TreeNode Create(string path, 
+        ItemType type,
+        int fileCount,
+        int folderCount,
+        int depthCount)
     {
+        folderCount++;
+        depthCount++;
         string nameNode = string.Empty;
         string fullpathNode = string.Empty;
 
@@ -33,6 +39,7 @@ internal sealed class TreeNode
 
         foreach(string file in Directory.GetFiles(path))
         {
+            fileCount++;
             newNode.Nodes.Add(new TreeNode
             {
                 Type = ItemType.FILE,
@@ -44,7 +51,7 @@ internal sealed class TreeNode
 
         foreach(string folder in Directory.GetDirectories(path))
         {
-            Create(folder, ItemType.FOLDER);
+            Create(folder, ItemType.FOLDER, fileCount, folderCount, depthCount);
         }
 
         return newNode;

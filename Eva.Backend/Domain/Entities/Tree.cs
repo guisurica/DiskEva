@@ -19,7 +19,15 @@ internal sealed class Tree
             Nodes = new List<TreeNode>()
         };
 
-        TreeNode node = TreeNode.Create(path, ItemType.FOLDER);
+        int files = 0;
+        int folders = 0;
+        int depth = 0;
+
+        TreeNode node = TreeNode.Create(path, ItemType.FOLDER, files, folders, depth);
+
+        newTree.Files = files;
+        newTree.Folders = folders;
+        newTree.Depth = depth;
 
         newTree.Nodes.Add(node);
 
