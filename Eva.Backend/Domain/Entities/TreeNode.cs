@@ -2,33 +2,18 @@ using Eva.Backend.Application.Enumerators;
 
 namespace Eva.Backend.Domain.Entities;
 
-internal sealed class TreeNode
+public sealed class TreeNode
 {
-    internal string Name { get; set; } = null!;
-    internal string Fullpath { get; set; } = null!;
-    internal List<TreeNode> Nodes { get; set; } = new List<TreeNode>();
-    internal ItemType Type { get; set; }
+    public string Name { get; private set; } = null!;
+    public string Fullpath { get; private set; } = null!;
+    public List<TreeNode> Nodes { get; private set; } = new List<TreeNode>();
+    public ItemType Type { get; private set; }
 
-    internal static TreeNode Create(string path, 
-        ItemType type,
-        int fileCount,
-        int folderCount,
-        int depthCount)
+    public static TreeNode Create(string path,
+        ItemType type)
     {
-        folderCount++;
-        depthCount++;
-        string nameNode = string.Empty;
-        string fullpathNode = string.Empty;
-
-        if (type == ItemType.FILE)
-        {
-            nameNode = Path.GetFileName(path);
-        } else if (type == ItemType.FOLDER)
-        {
-            nameNode = Path.GetDirectoryName(path)!;
-        }
-        
-        fullpathNode = Path.GetFullPath(path);
+        string nameNode = path;
+        string fullpathNode = Path.GetFullPath(path);
 
         TreeNode newNode = new TreeNode
         {
@@ -39,7 +24,6 @@ internal sealed class TreeNode
 
         foreach(string file in Directory.GetFiles(path))
         {
-            fileCount++;
             newNode.Nodes.Add(new TreeNode
             {
                 Type = ItemType.FILE,
@@ -51,7 +35,8 @@ internal sealed class TreeNode
 
         foreach(string folder in Directory.GetDirectories(path))
         {
-            Create(folder, ItemType.FOLDER, fileCount, folderCount, depthCount);
+            newNode.Nodes.Add(
+                Create(folder, type));
         }
 
         return newNode;

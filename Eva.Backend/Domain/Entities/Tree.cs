@@ -3,15 +3,14 @@ using Eva.Backend.Application.Enumerators;
 
 namespace Eva.Backend.Domain.Entities;
 
-internal sealed class Tree
+public sealed class Tree
 {
-    internal string Name { get; set; } = null!;
-    internal int Depth { get; set; }
-    internal int Folders { get; set; }
-    internal int Files { get; set; }
-    internal List<TreeNode> Nodes { get; set; } = new List<TreeNode>();
-
-    internal static Tree Create(string path)
+    public string Name { get; private set; } = null!;
+    public int Depth { get; private set; }
+    public int Folders { get; private set; }
+    public int Files { get; private set; }
+    public List<TreeNode> Nodes { get; private set; } = new List<TreeNode>();
+    public static Tree Create(string path)
     {
         Tree newTree = new Tree
         {
@@ -19,18 +18,37 @@ internal sealed class Tree
             Nodes = new List<TreeNode>()
         };
 
-        int files = 0;
-        int folders = 0;
-        int depth = 0;
-
-        TreeNode node = TreeNode.Create(path, ItemType.FOLDER, files, folders, depth);
-
-        newTree.Files = files;
-        newTree.Folders = folders;
-        newTree.Depth = depth;
+        TreeNode node = TreeNode.Create(path, ItemType.FOLDER);
 
         newTree.Nodes.Add(node);
 
         return newTree;
     }
+
+    public void PrintTree()
+    {
+        Console.WriteLine(Name);
+
+        foreach(TreeNode node in Nodes)
+        {
+            PrintNode(node);
+        }
+    }
+
+    private static void PrintNode(TreeNode node)
+    {
+        Console.WriteLine("- " +node.Name);
+
+        foreach(TreeNode internalNode in node.Nodes)
+        {
+            if (internalNode.Type == ItemType.FILE)
+            {
+                Console.WriteLine("--  " + internalNode.Name);
+            } else
+            {
+                PrintNode(internalNode);
+            }
+        }
+    }
+
 }
